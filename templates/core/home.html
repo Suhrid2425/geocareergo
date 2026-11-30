@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% load static %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'css/home-resources.css' %}">{% endblock %}
 
 {% block title %}
 GeoCareerGo | Earth Science Careers
@@ -202,6 +204,85 @@ GeoCareerGo | Earth Science Careers
 
 </section>
 
+
+    <section class="field-library container" id="field-library" aria-labelledby="field-title">
+        <div class="library-heading">
+            <h2 id="field-title">The field library</h2>
+            <p>Pick a landscape. Read the image, then explore the same question with a mapping tool.</p>
+        </div>
+        <div class="field-stories">
+            <article class="field-story">
+                <figure>
+                    <img src="{% static 'images/richat-structure.webp' %}" width="720" height="480" loading="lazy" decoding="async" alt="Concentric rock ridges set into the desert plateau of the Richat Structure">
+                    <figcaption>Adrar Plateau, Mauritania</figcaption>
+                </figure>
+                <div class="field-story-body">
+                    <h3>Read the rings of the Sahara</h3>
+                    <p>Trace one ridge around the Richat Structure. Its rings expose layers of an eroded dome. Which layers still stand above the desert floor?</p>
+                    <div class="field-actions">
+                        <a href="https://science.nasa.gov/earth/earth-observatory/eyeing-the-richat-structure/">Read the NASA image story <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="https://macrostrat.org/map/">Explore the Macrostrat geologic map</a>
+                    </div>
+                </div>
+            </article>
+            <article class="field-story">
+                <figure>
+                    <img src="{% static 'images/sundarbans.webp' %}" width="540" height="405" loading="lazy" decoding="async" alt="Branching waterways threading through the Sundarbans mangrove forest">
+                    <figcaption>Sundarbans, Ganges delta</figcaption>
+                </figure>
+                <div class="field-story-body">
+                    <h3>Follow water through the mangroves</h3>
+                    <p>Choose a tidal channel in the Sundarbans and follow it from the coast into the forest. Where does it split? Compare the channel with the surface-water record.</p>
+                    <div class="field-actions">
+                        <a href="https://science.nasa.gov/earth/earth-observatory/sundarbans-bangladesh-7028/">Read the NASA image story <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="https://global-surface-water.appspot.com/map">Open the Surface Water Explorer</a>
+                    </div>
+                </div>
+            </article>
+            <article class="field-story">
+                <figure>
+                    <img src="{% static 'images/lonar.webp' %}" width="540" height="405" loading="lazy" decoding="async" alt="A round lake enclosed by a green crater rim amid farm fields">
+                    <figcaption>Lonar, Maharashtra</figcaption>
+                </figure>
+                <div class="field-story-body">
+                    <h3>Measure the rim of Lonar crater</h3>
+                    <p>A meteorite struck the Deccan basalts here. Trace the lake shore, then the outer crater rim. Measure both across the centre. Which width would you label as the crater diameter in your field notebook?</p>
+                    <div class="field-actions">
+                        <a href="https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/">Read the NASA image story <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="https://earth.google.com/web/@19.976,76.508,0a,5000d,35y,0h,0t,0r">Measure Lonar in Google Earth</a>
+                    </div>
+                </div>
+            </article>
+            <article class="field-story">
+                <figure>
+                    <img src="{% static 'images/brahmaputra.webp' %}" width="640" height="800" loading="lazy" decoding="async" alt="Bright river channels divide around islands beside a cultivated floodplain">
+                    <figcaption>Upper Brahmaputra, northeast India</figcaption>
+                </figure>
+                <div class="field-story-body">
+                    <h3>Sketch a braided river</h3>
+                    <p>Follow a channel until it splits around an island and rejoins the river. Mark the fields nearest the bank. Where would you take a second photograph after the monsoon to check for bank erosion?</p>
+                    <div class="field-actions">
+                        <a href="https://science.nasa.gov/earth/earth-observatory/brahmaputra-river-northeast-india-149729/">Read the NASA image story <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="https://earth.google.com/web/@27.80,95.53,0a,35000d,35y,0h,0t,0r">Trace the Brahmaputra in Google Earth</a>
+                    </div>
+                </div>
+            </article>
+            <article class="field-story">
+                <figure>
+                    <img src="{% static 'images/rann-of-kutch.webp' %}" width="720" height="480" loading="lazy" decoding="async" alt="Pale green water spreads from dark farmland onto a light salt flat">
+                    <figcaption>Rann of Kutch, Gujarat</figcaption>
+                </figure>
+                <div class="field-story-body">
+                    <h3>Find the edge of the salt flat</h3>
+                    <p>Follow the shallow green water from the farmland onto the salt flat. Sketch the waterline. Where would you look for a fresh salt crust as the water evaporates after the monsoon?</p>
+                    <div class="field-actions">
+                        <a href="https://science.nasa.gov/earth/earth-observatory/rann-of-kutch-india-85883/">Read the NASA image story <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="https://earth.google.com/web/@23.86,69.75,0a,190000d,35y,0h,0t,0r">Explore the Rann in Google Earth</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
 
 <!-- ==================================================
      TRENDING JOBS
