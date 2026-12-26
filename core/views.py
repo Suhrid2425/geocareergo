@@ -1,4 +1,6 @@
-from django.shortcuts import render
+from django.db.models import Q
+from django.utils import timezone
+from django.shortcuts import redirect, render
 
 from jobs.models import Job
 
@@ -6,6 +8,7 @@ from jobs.models import Job
 def home(request):
 
     trending_jobs = Job.objects.filter(
+        Q(last_date__isnull=True) | Q(last_date__gte=timezone.localdate()),
         is_active=True,
         is_trending=True
     ).order_by("-created_at")[:6]
@@ -20,8 +23,4 @@ def home(request):
 
 
 def mentorship(request):
-
-    return render(
-        request,
-        "core/mentorship.html"
-    )
+    return redirect("career:home")

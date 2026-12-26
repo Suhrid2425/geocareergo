@@ -3,7 +3,9 @@ Allow: /
 
 Disallow: /admin/
 Disallow: /accounts/
-Disallow: /tests/
+Disallow: /tests/attempt/
+Disallow: /tests/my-results/
+Disallow: /tests/*/start/
 Disallow: /jobs/company/
 
-Sitemap: https://geocareergo.com/sitemap.xml
+Sitemap: https://www.geocareergo.com/sitemap.xml

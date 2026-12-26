@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Audit a field sample register | GeoCareerGo GIS workbook{% endblock %}
+{% block meta_description %}Practice auditing field coordinates, duplicate sample IDs and missing locations. Compare your GIS decisions with a worked example.{% endblock %}
+{% block advertising %}{% include "core/adsense_head.html" %}{% endblock %}
+{% block content %}
+<article class="container py-5" style="max-width: 52rem">
+    <a href="{% url 'career:home' %}">Career guides</a>
+    <h1 class="mt-4">Which field samples belong on the map?</h1>
+    <p class="lead">A team hands you five rows from a field notebook and asks for a sample map before an interview. Dropping all five pins is easy. Deciding which pins you can defend is the GIS skill this exercise tests.</p>
+    <p>This fictional survey covers a small area near 18.5° N, 73.8° E. The notebook uses decimal degrees in WGS 84. Each collected sample should have a unique bag ID. You have the register below and no access to the bags. Keep a copy of the original rows so another analyst can trace every decision.</p>
+    <div class="table-responsive">
+        <table class="table">
+            <caption>Practice data created for this workbook. Rows are in notebook order.</caption>
+            <thead><tr><th>Row</th><th>Bag ID</th><th>Latitude</th><th>Longitude</th><th>Field note</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>G01</td><td>18.501</td><td>73.802</td><td>Basalt chips</td></tr>
+                <tr><td>2</td><td>G02</td><td>73.804</td><td>18.503</td><td>Road cut</td></tr>
+                <tr><td>3</td><td>G03</td><td>18.507</td><td>73.811</td><td>Stream sediment</td></tr>
+                <tr><td>4</td><td>G03</td><td>18.509</td><td>73.814</td><td>Weathered outcrop</td></tr>
+                <tr><td>5</td><td>G05</td><td>18.510</td><td>Missing</td><td>Edge of traverse</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <h2 class="h4 mt-4">Make the map and an exception log</h2>
+    <p>Give each row a decision, a reason and a piece of evidence that would change your decision. In a spreadsheet, keep the bag ID and notebook row in separate columns. In your GIS, import longitude as X and latitude as Y. Make a layer containing only samples you could match to a bag and place at a defensible location. How many points survive both checks?</p>
+    <details class="border rounded p-3 my-4">
+        <summary class="fw-bold">Compare your decisions with the worked answer</summary>
+        <p class="mt-3"><strong>Map row 1.</strong> G01 has a unique identifier and its coordinates fit the stated survey area. Label the point G01. This establishes consistency within the supplied records. A field check would still be needed to establish positional accuracy.</p>
+        <p><strong>Hold row 2.</strong> Both numbers are legal latitude values and legal longitude values. A simple range test passes. The point falls far outside the survey area, and swapping the values would put it nearby. Record that as a hypothesis and ask for the original GPS waypoint before changing either coordinate.</p>
+        <p><strong>Hold rows 3 and 4 for the sample map.</strong> Both locations look plausible, but the same bag ID links two different observations. Keeping the first row would silently decide which observation owns the bag. Request the bag labels and notebook photos. If the team only needs an observation map, the two rows can appear there under separate notebook row numbers with the ID conflict disclosed.</p>
+        <p><strong>Hold row 5.</strong> Latitude alone describes a line. Borrowing the longitude from the previous stop would create an apparently precise point. Ask for the waypoint or a georeferenced field sketch and keep G05 in the register meanwhile.</p>
+        <p class="mb-0"><strong>Result:</strong> one sample point and four held records. Count the records as well as the points. A map showing one pin without an exception log could leave the reader thinking the team collected only one sample.</p>
+    </details>
+    <h2 class="h4">Turn the exercise into a portfolio page</h2>
+    <p>Export your map alongside the five-row decision log. Give the map a caption that states the coordinate system, the survey area and the number of unresolved records. Add one sentence explaining what the map can answer today. For example, it can show where G01 was recorded, but it cannot establish how widely the team sampled basalt.</p>
+    <p>For an interview follow-up, suppose a waypoint confirms that row 2 was transposed. Keep the recorded values, enter the corrected pair in separate columns, cite the waypoint in your log and regenerate the map. Your revised count should be two mapped samples and three held records. That change gives you a concrete answer when an interviewer asks how another analyst could reproduce your work.</p>
+</article>
+{% endblock %}

@@ -4,6 +4,7 @@
 {{ job.title }} | GeoCareerGo
 {% endblock %}
 
+{% block meta_robots %}{% if job.is_expired %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
 {% block content %}
 
 <section class="py-5">
@@ -209,6 +210,11 @@
 
                 <p>
                     {{ job.description|linebreaks }}
+                    <p class="small">Check the deadline and application instructions with the employer before sharing documents.
+                        <a href="{% url 'core:contact' %}">Report a suspicious or outdated listing</a>.</p>
+                    {% if job.source_url %}
+                        <p><a href="{{ job.source_url }}" rel="nofollow ugc">Read the original recruitment notice</a></p>
+                    {% endif %}
                 </p>
 
 
@@ -359,13 +365,11 @@
                          GO THROUGH GEOCAREERGO LOGIN FIRST
                     =================================================== -->
 
-                    <a
-    href="{% url 'jobs:apply_job' job.id %}"
-    class="job-apply-main-btn"
->
-    <span>Apply Now</span>
-    <span class="job-apply-arrow">→</span>
-</a>
+                    {% if job.is_expired %}
+                        <p>Applications have closed. <a href="{% url 'jobs:job_list' %}">Browse current jobs</a></p>
+                    {% else %}
+                        <a href="{% url 'jobs:apply_job' job.id %}" class="job-apply-main-btn">Apply Now →</a>
+                    {% endif %}
 
                 </div>
 
@@ -382,6 +386,7 @@
      MOBILE FLOATING APPLY BUTTON
 ================================================== -->
 
+{% if not job.is_expired %}
 <div class="mobile-apply-wrapper">
 
     <a
@@ -400,6 +405,7 @@
     </a>
 
 </div>
+{% endif %}
 
 
 <!-- ==================================================

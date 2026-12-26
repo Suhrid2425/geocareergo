@@ -106,7 +106,10 @@
          GOOGLE ADSENSE
     ================================================== -->
 
-    {% include "core/adsense_head.html" %}
+    {% if adsense_client_id %}
+    <meta name="google-adsense-account" content="{{ adsense_client_id }}">
+    {% endif %}
+    {% block advertising %}{% endblock %}
 
 
     <!-- ==================================================
@@ -235,13 +238,13 @@
 
                     <a
                         class="nav-link
-                        {% if request.resolver_match.url_name == 'mentorship' %}
+                        {% if request.resolver_match.namespace == 'career' %}
                             active
                         {% endif %}"
-                        href="{% url 'core:mentorship' %}"
+                        href="{% url 'career:home' %}"
                     >
                         <i class="bi bi-person-video3"></i>
-                        Mentorship
+                        Career guides
                     </a>
 
                 </li>
@@ -316,13 +319,7 @@
 
             <!-- SEARCH -->
 
-            <button
-                class="mobile-search-btn"
-                type="button"
-                aria-label="Search"
-            >
-                <i class="bi bi-search"></i>
-            </button>
+            <a href="{% url 'jobs:job_list' %}" class="mobile-search-btn" aria-label="Browse jobs"><i class="bi bi-search"></i></a>
 
 
             <!-- ==================================================

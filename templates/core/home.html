@@ -177,7 +177,7 @@ GeoCareerGo | Earth Science Careers
             <div class="col-6 col-lg-3">
 
                 <a
-                    href="{% url 'core:mentorship' %}"
+                    href="{% url 'career:home' %}"
                     class="home-action-card"
                 >
 
@@ -282,6 +282,17 @@ GeoCareerGo | Earth Science Careers
                 </div>
             </article>
         </div>
+        <article class="border rounded p-4 mt-4">
+            <h3>How much of Lonar crater does the lake cover?</h3>
+            <p>Open the Lonar image above. Draw a line through the centre from rim to rim, then measure the water along the same line. Keep the two measurements in the same units. If the map has no scale, use pixels and divide the lake width by the rim width.</p>
+            <details>
+                <summary>Check your method with a worked example</summary>
+                <p class="mt-3">Suppose the rim spans 300 pixels and the lake spans 210. These are practice readings. The water spans 210 ÷ 300, or 70% of the crater diameter. For two circles, area scales with the square of diameter, so the water would cover about 0.70 × 0.70 = 49% of the area inside the rim.</p>
+                <p>Try a second line at right angles to the first. If the ratios differ, trace the shoreline and rim as separate polygons and divide their mapped areas. Record the image date. A different water level can change the shoreline even when the rim stays in the same place.</p>
+                <p>For a scale check, <a href="https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/">NASA reports a mean crater diameter of about 1,830 metres</a>. On that scale, the example lake width would be about 1,280 metres. Use your own measurements for your field report.</p>
+            </details>
+            <a class="d-inline-block mt-3" href="{% url 'career:sample_audit' %}">Next exercise: check five field samples before mapping them</a>
+        </article>
     </section>
 
 <!-- ==================================================
@@ -432,7 +443,7 @@ GeoCareerGo | Earth Science Careers
                 <i class="bi bi-briefcase"></i>
 
                 <p>
-                    New opportunities are coming soon.
+                    No featured jobs today. Check the full jobs list for other openings.
                 </p>
 
             </div>
@@ -457,7 +468,7 @@ GeoCareerGo | Earth Science Careers
             class="btn btn-outline-dark"
         >
             <i class="bi bi-journal-richtext"></i>
-            Explore Career Blog
+            Explore career guides
             <i class="bi bi-arrow-right"></i>
         </a>
 

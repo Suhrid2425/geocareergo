@@ -20,6 +20,7 @@ def job_list(request):
     jobs = (
         Job.objects
         .filter(is_active=True)
+        .filter(Q(last_date__isnull=True) | Q(last_date__gte=timezone.localdate()))
         .select_related("company")
         .order_by("-created_at")
     )

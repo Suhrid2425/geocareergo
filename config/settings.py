@@ -34,13 +34,13 @@ GOOGLE_CLIENT_ID = os.environ.get(
 # ==================================================
 
 ADSENSE_CLIENT_ID = os.environ.get(
-    "ADSENSE_CLIENT_ID",
-    ""
-)
+    "ADSENSE_CLIENT_ID", "ca-pub-8219357402972095"
+).strip()
 
-ADSENSE_ENABLED = bool(
-    ADSENSE_CLIENT_ID
-)
+# Site ownership can be verified before enabling advertising.
+ADSENSE_ENABLED = bool(ADSENSE_CLIENT_ID) and os.environ.get(
+    "ADSENSE_SERVING_ENABLED", "false"
+).lower() == "true"
 
 # ==================================================
 # SECURITY

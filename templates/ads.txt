@@ -1,1 +1,1 @@
-google.com, pub-8219357402972095, DIRECT, f08c47fec0942fa0
+{% if adsense_client_id %}google.com, {{ adsense_client_id|slice:"3:" }}, DIRECT, f08c47fec0942fa0{% endif %}
